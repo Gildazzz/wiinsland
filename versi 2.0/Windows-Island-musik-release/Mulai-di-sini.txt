@@ -1,0 +1,9 @@
+WINDOWS ISLAND MUSIK
+
+Jalankan Windows-Island-musik.exe.
+Klik jam untuk membuka kartu aktivitas musik dan pengaturan format waktu.
+Pilih Keluar untuk menutup aplikasi.
+
+Versi ini dibuat untuk Windows x64. Pembacaan musik menggunakan sesi media
+Windows dan bergantung pada pemutar yang menyediakan informasi tersebut.
+Kode sumber ada di folder source. Pemberitahuan lisensi ada di folder licenses.
