@@ -1,0 +1,492 @@
+/*
+ * Tata letak mengikuti versi Win32 sebelumnya, dalam piksel logis (96 DPI):
+ * pulau tertutup 338 x 44, terbuka 400 x 198, sudut membulat 22.
+ */
+
+:root {
+  color-scheme: dark;
+
+  --background: #14161b;
+  --text: #f4f6fa;
+  --muted: #a6aebd;
+  --divider: #393e49;
+  --accent: #71b0ff;
+  --green: #78dca1;
+  --red: #ff6e6e;
+  --button: #272b34;
+  --selected: #2a4970;
+
+  /* Lama animasi buka/tutup. main.js membaca nilai ini, jadi cukup diubah di sini. */
+  --animation-ms: 190;
+  --animation: calc(var(--animation-ms) * 1ms);
+  /* Sama dengan smoothstep (3t^2 - 2t^3) yang dipakai versi sebelumnya. */
+  --ease: cubic-bezier(0.3333, 0, 0.6667, 1);
+
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animation-ms: 0;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Jendela transparan; hanya pulau yang terlihat. */
+  background: transparent;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: var(--font);
+  color: var(--text);
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus {
+  outline: none;
+}
+
+/* Setiap elemen teks berada di kotak tetap; teks yang kepanjangan dipotong dengan "...". */
+.clock,
+.date,
+.battery-text,
+.weekday,
+.power-description,
+.source,
+.time,
+.title,
+.artist,
+.button {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Pulau ---------- */
+
+.island {
+  --battery: var(--muted);
+  position: relative;
+  flex: none;
+  width: 338px;
+  height: 44px;
+  border-radius: 22px;
+  background: var(--background);
+  overflow: hidden;
+  transition:
+    width var(--animation) var(--ease),
+    height var(--animation) var(--ease);
+}
+
+.island.expanded {
+  width: 400px;
+  height: 198px;
+}
+
+.island[data-tone="low"] { --battery: var(--red); }
+.island[data-tone="plugged"] { --battery: var(--green); }
+.island[data-tone="normal"] { --battery: var(--text); }
+.island[data-tone="muted"] { --battery: var(--muted); }
+
+/* ---------- Baris atas ---------- */
+
+.bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 44px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Isi baris atas selalu 338 px dan berada di tengah, seperti sebelumnya. */
+.bar-content {
+  position: relative;
+  flex: none;
+  width: 338px;
+  height: 44px;
+}
+
+.clock {
+  left: 28px;
+  top: 0;
+  width: 84px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--text);
+}
+
+.date {
+  left: 130px;
+  top: 0;
+  width: 95px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 15px;
+  font-weight: 400;
+  text-align: left;
+  color: var(--muted);
+}
+
+.divider {
+  position: absolute;
+  top: 14px;
+  width: 1px;
+  height: 16px;
+  background: var(--divider);
+}
+
+.divider-1 { left: 117px; }
+.divider-2 { left: 235px; }
+
+.battery-text {
+  left: 279px;
+  top: 0;
+  width: 51px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 15px;
+  font-weight: 400;
+  text-align: left;
+  color: var(--battery);
+}
+
+/* Ikon baterai 21 x 12 dengan kutub 2 x 4. */
+.battery {
+  position: absolute;
+  left: 248px;
+  top: 16px;
+  width: 23px;
+  height: 12px;
+  color: var(--battery);
+}
+
+.battery i {
+  position: absolute;
+  display: block;
+}
+
+.battery-shell {
+  left: 0;
+  top: 0;
+  width: 21px;
+  height: 12px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.battery-hollow {
+  left: 2px;
+  top: 2px;
+  width: 17px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--background);
+}
+
+.battery-cap {
+  left: 21px;
+  top: 4px;
+  width: 2px;
+  height: 4px;
+  background: currentColor;
+}
+
+.battery-level {
+  left: 3px;
+  top: 3px;
+  width: 0;
+  height: 6px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+/* ---------- Penanda musik di baris atas ---------- */
+
+.marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28px;
+  height: 44px;
+}
+
+.dot {
+  position: absolute;
+  left: 14px;
+  top: 19px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.eq {
+  display: none;
+  align-items: center;
+}
+
+.eq i {
+  display: block;
+  border-radius: 999px;
+}
+
+.marker .eq {
+  position: absolute;
+  top: 0;
+  height: 44px;
+}
+
+/* Diputar: tiga batang hijau. Dijeda: dua batang abu-abu. Tidak ada lagu: titik biru. */
+.marker .eq-playing { left: 12px; gap: 2px; }
+.marker .eq-playing i { width: 3px; background: var(--green); }
+.marker .eq-playing i:nth-child(1) { height: 8px; }
+.marker .eq-playing i:nth-child(2) { height: 14px; }
+.marker .eq-playing i:nth-child(3) { height: 10px; }
+
+.marker .eq-paused { left: 14px; gap: 4px; }
+.marker .eq-paused i { width: 3px; height: 10px; background: var(--muted); }
+
+[data-music="idle"] .marker .dot { display: block; }
+[data-music="playing"] .marker .dot,
+[data-music="paused"] .marker .dot { display: none; }
+[data-music="playing"] .marker .eq-playing { display: flex; }
+[data-music="paused"] .marker .eq-paused { display: flex; }
+
+/* ---------- Panel ---------- */
+
+.panel {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 400px;
+  height: 198px;
+  margin-left: -200px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  /* Panel hilang cepat saat menutup. */
+  transition:
+    opacity 90ms ease,
+    visibility 0s linear 90ms;
+}
+
+.island.expanded .panel {
+  opacity: 1;
+  visibility: visible;
+  /* Panel muncul setelah pulau hampir selesai melebar. */
+  transition:
+    opacity 120ms ease calc(var(--animation) * 0.55),
+    visibility 0s linear calc(var(--animation) * 0.55);
+}
+
+.rule {
+  position: absolute;
+  left: 16px;
+  top: 48px;
+  width: 368px;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--divider);
+}
+
+.weekday {
+  left: 18px;
+  top: 51px;
+  width: 142px;
+  height: 26px;
+  line-height: 26px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.power-description {
+  left: 164px;
+  top: 51px;
+  width: 218px;
+  height: 26px;
+  line-height: 26px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* ---------- Kartu aktivitas musik ---------- */
+
+.card {
+  position: absolute;
+  left: 16px;
+  top: 82px;
+  width: 368px;
+  height: 74px;
+  border-radius: 6px;
+  background: var(--button);
+}
+
+.tile {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: var(--background);
+}
+
+.eq-card { gap: 3px; }
+.eq-card i { width: 4px; }
+
+.eq-card.eq-playing i { background: var(--green); }
+.eq-card.eq-playing i:nth-child(1) { height: 12px; }
+.eq-card.eq-playing i:nth-child(2) { height: 20px; }
+.eq-card.eq-playing i:nth-child(3) { height: 15px; }
+
+.eq-card.eq-paused { gap: 6px; }
+.eq-card.eq-paused i { width: 5px; height: 16px; background: var(--muted); }
+
+.eq-card.eq-idle i { height: 4px; background: var(--divider); }
+
+[data-music="idle"] .eq-card.eq-idle { display: flex; }
+[data-music="playing"] .eq-card.eq-playing { display: flex; }
+[data-music="paused"] .eq-card.eq-paused { display: flex; }
+
+.source {
+  left: 58px;
+  top: 4px;
+  width: 202px;
+  height: 18px;
+  line-height: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.time {
+  left: 264px;
+  top: 4px;
+  width: 94px;
+  height: 18px;
+  line-height: 18px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+  color: var(--muted);
+}
+
+.title {
+  left: 58px;
+  top: 21px;
+  width: 300px;
+  height: 22px;
+  line-height: 22px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.artist {
+  left: 58px;
+  top: 41px;
+  width: 300px;
+  height: 19px;
+  line-height: 19px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+[data-music="idle"] .title { color: var(--muted); }
+
+.progress {
+  position: absolute;
+  left: 10px;
+  top: 64px;
+  width: 348px;
+  height: 3px;
+  border-radius: 1.5px;
+  background: var(--divider);
+  overflow: hidden;
+}
+
+.progress-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 1.5px;
+  background: var(--accent);
+}
+
+/* ---------- Tombol ---------- */
+
+.button {
+  top: 164px;
+  width: 64px;
+  height: 26px;
+  line-height: 26px;
+  border-radius: 5px;
+  background: var(--button);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  text-overflow: clip;
+}
+
+/* Panel menutupi baris atas, jadi hanya tombolnya yang menerima klik. Bagian panel
+   lain meneruskan klik ke bawah, seperti kartu musik yang hanya untuk dilihat. */
+.island.expanded .button {
+  pointer-events: auto;
+}
+
+.button:hover {
+  background: #323743;
+}
+
+.button[aria-pressed="true"] {
+  background: var(--selected);
+  color: var(--text);
+}
+
+.button-12 { left: 16px; }
+.button-24 { left: 86px; }
+.button-quit { left: 320px; }
