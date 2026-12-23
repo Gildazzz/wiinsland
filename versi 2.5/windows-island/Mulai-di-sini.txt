@@ -1,0 +1,25 @@
+WINDOWS ISLAND (Tauri)
+
+Backend  : Rust
+Frontend : JavaScript (HTML + CSS + JS, tanpa bundler)
+Framework: Tauri 2
+
+Cara menjalankan di Windows (butuh Rust 1.92+, Node.js, C++ Build Tools,
+dan WebView2; rincian ada di README.md):
+
+    npm install
+    npm run dev          jalankan dengan muat-ulang otomatis
+    npm run build        buat src-tauri\target\release\windows-island.exe
+
+Klik jam untuk membuka kartu aktivitas musik dan pengaturan format waktu.
+Pilih Keluar untuk menutup aplikasi.
+
+Catatan status:
+- Versi ini belum berupa file .exe; bangun dulu dengan perintah di atas.
+- Logika Rust (24 pengujian) dan tampilan sudah diuji, dan aplikasi sudah
+  dijalankan utuh di Linux. Bagian yang khusus Windows belum pernah dijalankan:
+  pembacaan sesi media, baterai, jendela transparan yang tidak merebut fokus,
+  dan SetWindowPos. Jika ada yang tidak berjalan di PC kamu, kirim pesan
+  galatnya atau tangkapan layarnya.
+
+Folder: src (frontend), src-tauri (backend Rust), licenses (lisensi).

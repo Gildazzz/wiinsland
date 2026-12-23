@@ -1,0 +1,38 @@
+[package]
+name = "windows-island"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+description = "Jam, tanggal, baterai, dan lagu yang sedang diputar dalam satu pulau kecil di atas layar Windows"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+
+[target.'cfg(windows)'.dependencies]
+# Hanya dipakai untuk membaca sesi media (Spotify, YouTube di browser, pemutar offline).
+windows = { version = "=0.59.0", features = [
+    "Foundation",
+    "Foundation_Collections",
+    "Media_Control",
+    "Win32_System_WinRT",
+] }
+windows-sys = { version = "=0.59.0", features = [
+    "Win32_Foundation",
+    "Win32_System_Power",
+    "Win32_System_SystemInformation",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+serde_json = "1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

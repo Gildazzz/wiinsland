@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Island</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main id="island" class="island" data-music="idle" data-tone="muted">
+    <!-- Baris atas: seluruh barisnya bisa diklik untuk membuka atau menutup panel. -->
+    <button id="bar" class="bar" type="button" aria-expanded="false" aria-controls="panel">
+      <span class="bar-content">
+        <span class="marker" aria-hidden="true">
+          <i class="dot"></i>
+          <span class="eq eq-playing"><i></i><i></i><i></i></span>
+          <span class="eq eq-paused"><i></i><i></i></span>
+        </span>
+        <span id="clock" class="clock">--:--</span>
+        <span class="divider divider-1" aria-hidden="true"></span>
+        <span id="date" class="date">--/--/----</span>
+        <span class="divider divider-2" aria-hidden="true"></span>
+        <span class="battery" aria-hidden="true">
+          <i class="battery-shell"></i>
+          <i class="battery-hollow"></i>
+          <i class="battery-cap"></i>
+          <i id="battery-level" class="battery-level"></i>
+        </span>
+        <span id="battery-text" class="battery-text">--%</span>
+      </span>
+    </button>
+
+    <section id="panel" class="panel" aria-label="Detail">
+      <hr class="rule">
+      <span id="weekday" class="weekday">Hari ini</span>
+      <span id="power-description" class="power-description"></span>
+
+      <div id="card" class="card">
+        <span class="tile" aria-hidden="true">
+          <span class="eq eq-card eq-playing"><i></i><i></i><i></i></span>
+          <span class="eq eq-card eq-paused"><i></i><i></i></span>
+          <span class="eq eq-card eq-idle"><i></i><i></i><i></i></span>
+        </span>
+        <span id="source" class="source"></span>
+        <span id="time" class="time"></span>
+        <span id="title" class="title"></span>
+        <span id="artist" class="artist"></span>
+        <span id="progress" class="progress" hidden><i id="progress-fill" class="progress-fill"></i></span>
+      </div>
+
+      <button id="mode-12" class="button button-12" type="button" aria-pressed="false">12 jam</button>
+      <button id="mode-24" class="button button-24" type="button" aria-pressed="false">24 jam</button>
+      <button id="quit" class="button button-quit" type="button">Keluar</button>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>
