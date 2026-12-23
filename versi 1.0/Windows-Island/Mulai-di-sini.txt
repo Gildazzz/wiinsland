@@ -1,0 +1,15 @@
+WINDOWS ISLAND
+
+1. Ekstrak seluruh isi paket ini.
+2. Jalankan windows-island.exe.
+3. Klik jam di bagian atas layar untuk membuka pengaturan.
+4. Pilih 12 jam atau 24 jam. Tekan Keluar untuk menutup aplikasi.
+
+Program ini dibuat untuk Windows x64. Jam dan tanggal mengikuti waktu lokal Windows.
+Jika tidak ada baterai, indikator menampilkan N/A.
+
+Folder source berisi proyek Rust. Panduan membangun proyek tersedia di
+source/README.md. Folder licenses berisi pemberitahuan lisensi komponen.
+
+Aplikasi belum berjalan otomatis saat Windows dinyalakan. Panel ditempatkan di
+bagian atas layar utama.
