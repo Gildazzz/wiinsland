@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows Island</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main
+    id="island"
+    class="island"
+    data-mode="small"
+    data-music="idle"
+    data-tone="muted"
+  >
+    <!-- Mode kecil (idle mepet kamera): animasi mata saat idle, piringan hitam berputar saat lagu diputar. -->
+    <button
+      id="compact"
+      class="compact"
+      type="button"
+      aria-label="Windows Island"
+    >
+      <span class="eyes" aria-hidden="true">
+        <i class="eye eye-left"></i>
+        <i class="eye eye-right"></i>
+      </span>
+
+      <span class="vinyl" aria-hidden="true">
+        <span class="vinyl-disc">
+          <span class="vinyl-label">
+            <img id="vinyl-art" class="vinyl-art" alt="" hidden>
+          </span>
+          <i class="vinyl-spindle"></i>
+        </span>
+      </span>
+    </button>
+
+    <!-- Mode sedang (hover / idle sedang): jam, tanggal, dan baterai. -->
+    <button
+      id="bar"
+      class="bar"
+      type="button"
+      aria-expanded="false"
+      aria-controls="panel"
+      title="Klik untuk membuka atau menutup detail"
+    >
+      <span class="bar-content">
+        <span class="marker" aria-hidden="true">
+          <i class="dot"></i>
+          <span class="eq eq-playing"><i></i><i></i><i></i></span>
+          <span class="eq eq-paused"><i></i><i></i></span>
+        </span>
+        <span id="clock" class="clock">--:--</span>
+        <span class="divider divider-1" aria-hidden="true"></span>
+        <span id="date" class="date">--/--/----</span>
+        <span class="divider divider-2" aria-hidden="true"></span>
+        <span class="battery" aria-hidden="true">
+          <i class="battery-shell"></i>
+          <i class="battery-hollow"></i>
+          <i class="battery-cap"></i>
+          <i id="battery-level" class="battery-level"></i>
+        </span>
+        <span id="battery-text" class="battery-text">--%</span>
+      </span>
+    </button>
+
+    <!-- Mode besar (klik kiri): musik + gambar album/thumbnail, format waktu, ukuran idle, keluar. -->
+    <section id="panel" class="panel" aria-label="Detail">
+      <hr class="rule">
+
+      <div class="info-row">
+        <span id="weekday" class="weekday">Hari ini</span>
+        <span id="power-description" class="power-description"></span>
+      </div>
+
+      <div id="card" class="card">
+        <img id="card-glow" class="card-glow" alt="" hidden>
+        <div class="card-scrim" aria-hidden="true"></div>
+
+        <span class="tile" aria-hidden="true">
+          <img id="thumb-img" class="thumb-img" alt="" hidden>
+          <span class="thumb-pause" aria-hidden="true"><i></i><i></i></span>
+          <span class="eq eq-card eq-playing"><i></i><i></i><i></i></span>
+          <span class="eq eq-card eq-paused"><i></i><i></i></span>
+          <span class="eq eq-card eq-idle"><i></i><i></i><i></i></span>
+        </span>
+
+        <div class="meta">
+          <div class="meta-top">
+            <span id="source" class="source"></span>
+            <span id="time" class="time"></span>
+          </div>
+          <span id="title" class="title"></span>
+          <span id="artist" class="artist"></span>
+          <span id="progress" class="progress" hidden>
+            <i id="progress-fill" class="progress-fill"></i>
+          </span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control-group" role="group" aria-label="Format waktu">
+          <div class="segmented">
+            <button id="mode-12" class="seg-btn" type="button" aria-pressed="false">12 jam</button>
+            <button id="mode-24" class="seg-btn" type="button" aria-pressed="false">24 jam</button>
+          </div>
+        </div>
+
+        <div class="control-group" role="group" aria-label="Ukuran saat idle">
+          <span class="control-label">Idle</span>
+          <div class="segmented">
+            <button id="idle-small" class="seg-btn" type="button" aria-pressed="false">Kecil</button>
+            <button id="idle-medium" class="seg-btn" type="button" aria-pressed="false">Sedang</button>
+          </div>
+        </div>
+
+        <button id="quit" class="button-quit" type="button">Keluar</button>
+      </div>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

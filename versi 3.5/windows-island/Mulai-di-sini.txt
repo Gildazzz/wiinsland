@@ -1,0 +1,28 @@
+WINDOWS ISLAND (Tauri — versi 3.5)
+
+Backend  : Rust
+Frontend : JavaScript (HTML + CSS + JS, tanpa bundler)
+Framework: Tauri 2
+
+Fitur baru di versi ini:
+- Idle default (Kecil): menempel rapat di area kamera laptop (tengah atas)
+  menjadi titik kecil dengan animasi mata (berkedip & melirik halus).
+- Saat lagu diputar dalam mode idle kecil: animasi mata berubah menjadi
+  piringan hitam (vinyl) yang berputar (dengan sampul mini di tengah bila ada).
+- Hover mouse: membesar ke bentuk Sedang (jam, tanggal, baterai).
+- Klik kiri: masuk ke mode Besar menampilkan musik + gambar album / thumbnail
+  video (otomatis kotak 1:1 untuk album dan lanskap 16:9 untuk video),
+  pilihan format waktu (12/24 jam), pilihan ukuran idle (Kecil/Sedang),
+  dan tombol Keluar.
+
+Cara menjalankan / build di Windows (butuh Rust 1.92+, Node.js,
+Microsoft C++ Build Tools, dan WebView2):
+
+    npm install
+    npm run dev          jalankan langsung
+    npm run build        buat src-tauri\target\release\windows-island.exe
+
+Pengujian logika Rust (dari folder src-tauri):
+
+    cargo test --locked
+    cargo run --locked -- --smoke-test
