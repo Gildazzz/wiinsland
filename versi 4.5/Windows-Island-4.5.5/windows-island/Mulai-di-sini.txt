@@ -1,0 +1,18 @@
+WINDOWS ISLAND v4.5.5 (Tauri 2 + Rust + JavaScript)
+
+Fitur utama:
+- Media Player: tombol Prev/Play-Pause/Next, seek bar interaktif, volume &
+  mute, deteksi perangkat output audio, lirik 1 baris di mode Kecil, dan
+  warna aksen dinamis dari sampul album.
+- System Monitor: CPU, RAM, suhu GPU (NVML/nvidia-smi), suhu CPU (bila
+  tersedia sensor PDH Windows).
+- Pop-up singkat: Caps Lock, Num Lock, Wi-Fi, Bluetooth, Pomodoro, Jadwal.
+- Utilitas: Clipboard History (salin ulang/hapus) & File Tray (drag in &
+  drag out native OLE ke Explorer/aplikasi lain).
+- Produktivitas: Pomodoro Timer, Stopwatch, Kalender (+ impor .ics).
+- Pengaturan (ikon gerigi kanan atas): 12/24 jam, mode diam (Idle/Kecil),
+  Auto-hide fullscreen, Tema dinamis, Lirik, Clipboard, Start with Windows,
+  dan tombol Keluar.
+- Pencegahan instance ganda & autostart masuk dalam mode Idle.
+
+File siap pakai: Windows-Island.exe (WebView2 Runtime diperlukan).

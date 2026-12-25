@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Jendela utama hanya boleh mendengarkan event dari backend Rust. Semua perintah lain (jam, musik, ukuran jendela) adalah command milik aplikasi.",
+  "windows": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

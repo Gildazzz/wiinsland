@@ -1,0 +1,14 @@
+{
+  "name": "windows-island",
+  "version": "4.5.5",
+  "private": true,
+  "description": "Jam, tanggal, baterai, dan lagu yang sedang diputar dalam satu pulau kecil di atas layar Windows",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
