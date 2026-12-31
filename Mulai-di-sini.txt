@@ -1,0 +1,17 @@
+Wiinsland v5.5 Native (Rust + Win32 + Direct2D + DirectWrite)
+===========================================================
+
+Cara menjalankan:
+1. Buka Wiinsland.exe (tanpa perlu instalasi WebView2, Node.js, atau Tauri).
+2. Island muncul di bagian tengah atas layar (dekat kamera laptop).
+   - Mode Idle   : titik/kapsul kecil dengan animasi dua mata (berkedip, mengikuti kursor, ekspresi baterai) atau piringan hitam berputar saat musik aktif.
+   - Mode Sedang : arahkan kursor (hover) untuk melihat jam, tanggal, baterai, judul lagu/lirik 1 baris, timer, indikator kamera/mikrofon, dan spinner unduhan.
+   - Mode Besar  : klik kiri untuk membuka kartu lengkap (Musik, Kontrol, Sistem, Utilitas, Timer, dan Settings via ikon gerigi kanan atas).
+   - Menutup     : klik kiri header atas atau area kosong kapsul. Kembali ke Sedang jika kursor masih di atas area Sedang, atau ke Idle jika di luar.
+
+Catatan:
+- Folder assets/icon.ico sebaiknya tetap berada di samping Wiinsland.exe.
+- Pengaturan & data lama dari versi 4.5 (%LOCALAPPDATA%\WindowsIsland\) langsung digunakan tanpa hilang.
+- Start with Windows memakai flag --autostart sehingga selalu dimulai dalam mode Idle.
+- Auto-hide Fullscreen secara default OFF; Island tetap terlihat selama aplikasi lain fullscreen hingga pengguna mengaktifkannya di Settings.
+- Tes diagnostik hardware (opsional): jalankan Wiinsland.exe --smoke-test.
