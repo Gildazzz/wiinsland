@@ -1,4 +1,4 @@
-# Wiinsland v5.5 — Native Windows
+# Wiinsland v5.0 — Native Windows
 
 Dynamic Island native untuk Windows 10/11 yang dibangun **100% dengan Rust** (`windows` crate v0.59), **Win32**, **Direct2D**, **DirectWrite**, **WIC**, dan sistem animasi **spring physics** — **tanpa Tauri, JavaScript, maupun WebView2**.
 
@@ -38,7 +38,7 @@ Besar  → Klik kiri header / area kosong kapsul → Sedang (bila kursor di atas
 
 Klik pada tombol, slider (`SetCapture`), tab, dan kotak teks di dalam kartu **tidak** menutup mode Besar.
 
-## Perbaikan Bug Penting v5.5
+## Perbaikan Bug Penting v5.0
 
 1. **Bug Mode Besar tidak bisa ditutup klik kiri kedua**: Di v4.5, panel `.panel` menumpuk di atas `#bar` dan menelan klik. Di v5.5 native, `HitRegion` dicatat langsung selama render dengan prioritas `SettingsGear` dan `HeaderBar` terpisah dari kontrol, `CapsuleBackground` berada pada prioritas paling rendah, dan penutupan memeriksa posisi kursor fisik Win32 (`GetCursorPos`) terhadap `medium_screen_rect()`.
 2. **Bug Auto-hide Fullscreen saat Startup**: Pengaturan dimuat secara **sinkron** sebelum jendela dan layanan latar dibuat, default `auto_hide_fullscreen` adalah `false`, file rusak dipulihkan dari `.bak`, `fullscreen.rs` menunggu `GetShellWindow()` siap, serta satu fungsi `sync_visibility()` menjamin `fullscreen_active` tidak pernah menyembunyikan Island saat Auto-hide OFF (dan langsung menampilkannya kembali saat toggle dimatikan).
